@@ -38,8 +38,8 @@ The header is a small block of YAML at the top of `content.md`:
 - **Self-contained.** Everything the document needs is inside the file. A `.mdid`
   never loads anything from the network: it works offline and nobody can tell when
   it was opened.
-- **Diffable.** The same document always produces the same bytes, so `.mdid` files
-  work well under version control.
+- **Stable output.** The same document always produces the same bytes, so files
+  that didn't change never show up as modified.
 
 ## Two kinds of file
 
@@ -53,31 +53,22 @@ The header is a small block of YAML at the top of `content.md`:
 - Not a way to ship code or arbitrary styling.
 - Not tied to one app: any tool that follows the spec can read and write it.
 
-## Repository layout
-
-    mdidformat/
-    ├── SPECS.md                          ← the format specification
-    ├── examples/                         ← sample .mdid files
-    ├── lang/                             ← editor support (VS Code)
-    │   ├── mdid.tmLanguage.json          ← syntax highlighting for the header
-    │   ├── language-configuration.json   ← comments, brackets, auto-closing
-    │   ├── icon-theme.json               ← file icon mapping
-    │   ├── icon.svg                      ← the .mdid icon
-    │   └── mime.md                       ← media type notes
-    ├── package.json                      ← VS Code extension manifest
-    ├── LICENSE
-    └── README.md
-
 ## Status
 
-Draft. Format version `1`. See `SPECS.md` for the full rules.
+Early draft. Format version `1`.
 
 Media types (not yet registered):
 `application/vnd.mdid.entry+zip`, `application/vnd.mdid.profile+zip`.
 
+Coming next:
+
+- [ ] `SPECS.md` — the full format rules
+- [ ] `examples/` — sample files, valid and invalid
+- [ ] `lang/` — editor support for VS Code
+
 ## License
 
-- `SPECS.md` — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Everything else (`lang/`, `examples/`, `package.json`) — Apache 2.0, see `LICENSE`
+Apache 2.0, see `LICENSE`. The specification will be published under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Anyone may implement the format without permission or fees.
