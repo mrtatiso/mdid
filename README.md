@@ -64,7 +64,6 @@ Coming next:
 
 - [ ] `SPECS.md` — the full format rules
 - [ ] `examples/` — sample files, valid and invalid
-- [ ] `lang/` — editor support for VS Code
 
 ## License
 
