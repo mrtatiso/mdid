@@ -55,12 +55,29 @@ The header is a small block of YAML at the top of `content.md`:
 
 ## Repository layout
 
-- `spec/` — the format specification.
-- `schemas/` — machine-readable schemas for the header.
-- `examples/valid/` — files every reader must accept.
-- `examples/invalid/` — files every reader must reject, and why.
+    mdidformat/
+    ├── SPECS.md                          ← the format specification
+    ├── examples/                         ← sample .mdid files
+    ├── lang/                             ← editor support (VS Code)
+    │   ├── mdid.tmLanguage.json          ← syntax highlighting for the header
+    │   ├── language-configuration.json   ← comments, brackets, auto-closing
+    │   ├── icon-theme.json               ← file icon mapping
+    │   ├── icon.svg                      ← the .mdid icon
+    │   └── mime.md                       ← media type notes
+    ├── package.json                      ← VS Code extension manifest
+    ├── LICENSE
+    └── README.md
 
 ## Status
 
-Draft. Format version `1`. Media types (not yet registered):
+Draft. Format version `1`. See `SPECS.md` for the full rules.
+
+Media types (not yet registered):
 `application/vnd.mdid.entry+zip`, `application/vnd.mdid.profile+zip`.
+
+## License
+
+- `SPECS.md` — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Everything else (`lang/`, `examples/`, `package.json`) — Apache 2.0, see `LICENSE`
+
+Anyone may implement the format without permission or fees.
